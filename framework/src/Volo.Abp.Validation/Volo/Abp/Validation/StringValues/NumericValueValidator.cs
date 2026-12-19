@@ -54,6 +54,6 @@ public class NumericValueValidator : ValueValidatorBase
 
     protected virtual bool IsValidInternal(int value)
     {
-        return value.IsBetween(MinValue, MaxValue);
+        return MinValue <= MaxValue && value.IsBetween(MinValue, MaxValue);
     }
 }

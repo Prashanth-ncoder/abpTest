@@ -19,5 +19,18 @@ public class ComparableExtensions_Tests
         var dateTimeValue = new DateTime(2014, 10, 4, 18, 20, 42, 0);
         dateTimeValue.IsBetween(new DateTime(2014, 1, 1), new DateTime(2015, 1, 1)).ShouldBe(true);
         dateTimeValue.IsBetween(new DateTime(2015, 1, 1), new DateTime(2016, 1, 1)).ShouldBe(false);
+
+        //Equal bounds
+        number.IsBetween(5, 5).ShouldBe(true);
+        4.IsBetween(5, 5).ShouldBe(false);
+
+        //Swapped bounds
+        var intException = Should.Throw<ArgumentException>(() => number.IsBetween(10, 1));
+        intException.Message.ShouldContain("minInclusiveValue");
+        intException.Message.ShouldContain("maxInclusiveValue");
+        intException.ParamName.ShouldBe("minInclusiveValue");
+
+        Should.Throw<ArgumentException>(() =>
+            dateTimeValue.IsBetween(new DateTime(2016, 1, 1), new DateTime(2015, 1, 1)));
     }
 }

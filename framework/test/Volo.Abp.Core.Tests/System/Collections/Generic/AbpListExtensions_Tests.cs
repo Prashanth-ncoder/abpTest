@@ -22,6 +22,36 @@ public class AbpListExtensions_Tests
     }
 
     [Fact]
+    public void MoveItem_Should_Move_Item_To_Target_Index()
+    {
+        var list = Enumerable.Range(1, 4).ToList();
+
+        list.MoveItem(i => i == 4, 0);
+
+        list.ShouldBe(new[] { 4, 1, 2, 3 });
+    }
+
+    [Fact]
+    public void MoveItem_Should_Throw_IndexOutOfRangeException_For_Out_Of_Range_Target()
+    {
+        var list = Enumerable.Range(1, 3).ToList();
+
+        Should.Throw<IndexOutOfRangeException>(() => list.MoveItem(i => i == 1, 3))
+            .Message.ShouldBe("targetIndex should be between 0 and 2");
+        Should.Throw<IndexOutOfRangeException>(() => list.MoveItem(i => i == 1, -1))
+            .Message.ShouldBe("targetIndex should be between 0 and 2");
+    }
+
+    [Fact]
+    public void MoveItem_Should_Throw_IndexOutOfRangeException_For_Empty_List()
+    {
+        var list = new List<int>();
+
+        Should.Throw<IndexOutOfRangeException>(() => list.MoveItem(i => i == 1, 0))
+            .Message.ShouldBe("targetIndex should be between 0 and -1");
+    }
+
+    [Fact]
     public void InsertAfter()
     {
         var list = Enumerable.Range(1, 3).ToList();
